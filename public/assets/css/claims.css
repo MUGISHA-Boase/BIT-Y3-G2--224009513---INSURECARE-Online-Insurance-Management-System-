@@ -1,0 +1,925 @@
+
+/* ======================================
+   INSURECARE - CLAIMS MANAGEMENT
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F3F7F3;
+    color: #23483F;
+}
+
+.claims-container {
+    width: min(1500px, 94%);
+    max-width: 1500px;
+    margin: 0 auto 30px !important;
+    padding: 24px 0 !important;
+}
+
+
+/* ======================================
+   PAGE HEADER
+====================================== */
+
+.claims-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-breadcrumb {
+    display: block;
+    color: #71877D;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.page-breadcrumb a {
+    color: #168568;
+    text-decoration: none;
+}
+
+.claims-header h1 {
+    font-size: 30px;
+    color: #123B32;
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.claims-header p {
+    color: #7b8798;
+    font-size: 14px;
+    margin: 0;
+}
+
+.claims-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* ======================================
+   BUTTONS
+====================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: #168568;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #123B32;
+}
+
+.btn-secondary {
+    background: #e9eef5;
+    color: #34594F;
+}
+
+.btn-secondary:hover {
+    background: #dce4ef;
+}
+
+.btn-view {
+    background: #E3F2ED;
+    color: #168568;
+}
+
+.btn-edit {
+    background: #fff4df;
+    color: #a66a00;
+}
+
+.btn-delete {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.btn-view:hover,
+.btn-edit:hover,
+.btn-delete:hover {
+    filter: brightness(0.96);
+}
+
+
+/* ======================================
+   ALERT MESSAGES
+====================================== */
+
+.alert {
+    padding: 14px 18px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #e7f8ee;
+    color: #168568;
+    border: 1px solid #bce8ce;
+}
+
+.alert-error {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+
+/* ======================================
+   STATISTICS
+====================================== */
+
+.claims-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: #E7F4EF;
+    color: #168568;
+}
+
+.stat-card span {
+    display: block;
+    color: #7b8798;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.stat-card h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #123B32;
+}
+
+.stat-card.pending .stat-icon {
+    background: #fff4df;
+    color: #c58a17;
+}
+
+.stat-card.review .stat-icon {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.stat-card.approved .stat-icon {
+    background: #e5f8ed;
+    color: #168568;
+}
+
+.stat-card.rejected .stat-icon {
+    background: #feecec;
+    color: #dc4545;
+}
+
+
+/* ======================================
+   CLAIMS TABLE SECTION
+====================================== */
+
+.claims-table-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #123B32;
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.section-heading p {
+    color: #71877D;
+    font-size: 13px;
+    margin: 0;
+}
+
+.records-count {
+    color: #5C746B;
+    font-size: 13px;
+    background: #EDF4EF;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+
+/* ======================================
+   SEARCH TOOLBAR
+====================================== */
+
+.claims-toolbar {
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid #D5E4DC;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #168568;
+    box-shadow: 0 0 0 3px rgba(22, 133, 104, 0.09);
+}
+
+
+/* ======================================
+   TABLE
+====================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.claims-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.claims-table thead {
+    background: #F3F7F3;
+}
+
+.claims-table th {
+    padding: 15px 13px;
+    color: #5C746B;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #DCE8E1;
+    white-space: nowrap;
+}
+
+.claims-table td {
+    padding: 15px 13px;
+    color: #34594F;
+    font-size: 13px;
+    border-bottom: 1px solid #DCE8E1;
+}
+
+.claims-table tbody tr:hover {
+    background: #FBFDFB;
+}
+
+.claims-table td strong {
+    color: #23483F;
+}
+
+/* CLIENT CLAIMS PAGE */
+
+.client-claims-page {
+    width: min(1500px, 94%);
+    max-width: 1500px;
+}
+
+.client-claims-page .claims-header {
+    margin-bottom: 30px;
+}
+
+.client-claims-page .table-responsive {
+    background: #ffffff;
+    border: 1px solid #DCE8E1;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.025);
+}
+
+.client-claims-page .claims-table {
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.client-claims-page .claims-table thead {
+    background: #F8FBF8;
+}
+
+.client-claims-page .claims-table th {
+    height: 52px;
+    padding: 13px 20px;
+    color: #5C746B;
+    font-size: 12px;
+}
+
+.client-claims-page .claims-table td {
+    height: 58px;
+    padding: 12px 20px;
+    color: #34594F;
+    font-size: 14px;
+    border-bottom: 1px solid #DCE8E1;
+}
+
+.client-claims-page .claims-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.client-claims-page .claims-table th:first-child,
+.client-claims-page .claims-table td:first-child {
+    width: 12%;
+}
+
+.client-claims-page .claims-table th:nth-child(2),
+.client-claims-page .claims-table td:nth-child(2) {
+    width: 22%;
+}
+
+.client-claims-page .claims-table th:nth-child(3),
+.client-claims-page .claims-table td:nth-child(3) {
+    width: 18%;
+}
+
+.client-claims-page .claims-table th:nth-child(4),
+.client-claims-page .claims-table td:nth-child(4) {
+    width: 22%;
+}
+
+.client-claims-page .claims-table th:nth-child(5),
+.client-claims-page .claims-table td:nth-child(5) {
+    width: 16%;
+}
+
+.client-claims-page .claims-table th:last-child,
+.client-claims-page .claims-table td:last-child {
+    width: 10%;
+    text-align: left;
+}
+
+.client-claims-page .claims-table td strong {
+    color: #23483F;
+}
+
+.client-claims-page .btn-view {
+    min-width: 64px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.claim-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: #34594F;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.claim-status.status-under-review {
+    color: #6d28d9;
+}
+
+.claim-status.status-pending {
+    background: transparent;
+    color: #34594F;
+}
+
+.claim-status.status-approved {
+    background: transparent;
+    color: #168568;
+}
+
+.claim-status.status-rejected {
+    background: transparent;
+    color: #c52c2c;
+}
+
+
+/* ======================================
+   STATUS BADGES
+====================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-badge.status-under_review {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.status-pending {
+    background: #fff4df;
+    color: #a66a00;
+}
+
+.status-approved {
+    background: #e5f8ed;
+    color: #168568;
+}
+
+.status-rejected {
+    background: #feecec;
+    color: #c52c2c;
+}
+
+
+/* ======================================
+   ACTION BUTTONS
+====================================== */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-buttons .btn {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.delete-form {
+    margin: 0;
+}
+
+
+/* ======================================
+   EMPTY STATE
+====================================== */
+
+.empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: #23483F;
+    font-size: 18px;
+    margin: 0 0 9px;
+}
+
+.empty-state p {
+    color: #71877D;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* ======================================
+   FOOTER
+====================================== */
+
+.claims-footer {
+    text-align: center;
+    color: #5C746B;
+    font-size: 12px;
+    padding: 25px 10px;
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 1000px) {
+
+    .claims-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .claims-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .claims-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .claims-header h1 {
+        font-size: 24px;
+    }
+
+    .claims-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .claims-table-section {
+        padding: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input {
+        width: 100%;
+    }
+
+    .claims-header-actions {
+        width: 100%;
+    }
+
+}
+
+/* ======================================
+   CLAIM REGISTRATION FORM
+====================================== */
+
+.claims-form-section {
+    background: #ffffff;
+    border: 1px solid #DCE8E1;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-shadow: 0 3px 12px rgba(24, 39, 75, 0.04);
+}
+
+.claims-form-heading {
+    border-bottom: 1px solid #DCE8E1;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.claims-form-heading h2 {
+    color: #123B32;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.claims-form-heading p {
+    color: #71877D;
+    font-size: 13px;
+    margin: 0;
+}
+
+.claims-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #34594F;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #dc4545;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D5E4DC;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #34594F;
+    background: #ffffff;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #168568;
+    box-shadow: 0 0 0 3px rgba(22, 133, 104, 0.09);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-hint {
+    font-size: 11px;
+    color: #71877D;
+}
+
+.claim-notice {
+    padding: 16px;
+    background: #E7F4EF;
+    border-left: 4px solid #168568;
+    border-radius: 5px;
+}
+
+.claim-notice strong {
+    color: #123B32;
+    font-size: 13px;
+}
+
+.claim-notice p {
+    color: #34594F;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #DCE8E1;
+}
+
+.claims-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.claim-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.claim-details-grid .detail-item {
+    display: grid;
+    gap: 5px;
+    padding: 14px;
+    border: 1px solid #DCE8E1;
+    border-radius: 8px;
+    background: #F8FBF8;
+}
+
+.claim-details-grid .detail-item span {
+    color: #5C746B;
+    font-size: 12px;
+}
+
+.claim-details-grid .detail-item strong {
+    color: #123B32;
+    font-size: 14px;
+}
+
+.claim-description h2 {
+    margin-bottom: 8px;
+    color: #123B32;
+    font-size: 17px;
+}
+
+.claim-description p {
+    margin: 0;
+    color: #34594F;
+    white-space: pre-wrap;
+}
+
+.claim-rejection-reason {
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff7f7;
+}
+
+.claim-rejection-reason h2,
+.claim-documents h2,
+.claim-review-panel h2 {
+    margin: 0 0 10px;
+    color: #123B32;
+    font-size: 17px;
+}
+
+.claim-rejection-reason p,
+.claim-documents > p {
+    margin: 0;
+    color: #34594F;
+    white-space: pre-wrap;
+}
+
+.claim-documents {
+    margin-top: 24px;
+}
+
+.claim-documents ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.claim-documents li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #DCE8E1;
+    border-radius: 7px;
+    background: #F8FBF8;
+}
+
+.claim-documents a {
+    color: #168568;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.claim-documents li span {
+    flex: 0 0 auto;
+    color: #5C746B;
+    font-size: 12px;
+}
+
+.claim-review-panel {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid #DCEFE8;
+    border-radius: 9px;
+    background: #F8FBF9;
+}
+
+.claim-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.claim-review-actions form {
+    margin: 0;
+}
+
+.claim-settlement-form {
+    display: grid;
+    gap: 8px;
+    max-width: 560px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #DCE8E1;
+}
+
+.claim-settlement-form label {
+    color: #34594F;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.claim-settlement-form input,
+.claim-settlement-form select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #D5E4DC;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.claim-rejection-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #DCE8E1;
+}
+
+.claim-rejection-form label {
+    color: #34594F;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.claim-rejection-form textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px solid #D5E4DC;
+    border-radius: 7px;
+    font: inherit;
+    resize: vertical;
+}
+
+@media (max-width: 650px) {
+
+    .claim-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .claims-form-section {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .claim-review-actions,
+    .claim-review-actions form {
+        width: 100%;
+    }
+
+    .claim-review-actions .btn,
+    .claim-rejection-form .btn {
+        width: 100%;
+    }
+
+}
