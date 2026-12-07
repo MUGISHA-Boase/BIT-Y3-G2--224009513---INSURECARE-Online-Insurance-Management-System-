@@ -225,7 +225,7 @@
     padding: 0;
     overflow: hidden;
     border: 0;
-    border-radius: 14px;
+    border-radius: 16px;
     color: var(--color-text);
     background: #ffffff;
     box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);

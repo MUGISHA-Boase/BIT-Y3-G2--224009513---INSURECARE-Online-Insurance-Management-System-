@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../src/Models/Claim.php';
 require_once __DIR__ . '/../src/Models/Payment.php';
 require_once __DIR__ . '/../src/Models/Policy.php';
+require_once __DIR__ . '/../src/Controllers/AuthController.php';
 require_once __DIR__ . '/../src/Controllers/ReportController.php';
 require_once __DIR__ . '/../src/Models/DatabaseSchema.php';
 
@@ -126,6 +127,34 @@ try {
     $adminId = (int) $db->query("SELECT user_id FROM users WHERE username = 'admin'")->fetchColumn();
     $clientId = (int) $db->query("SELECT user_id FROM users WHERE username = 'client'")->fetchColumn();
     $otherClientId = (int) $db->query("SELECT user_id FROM users WHERE username = 'other-client'")->fetchColumn();
+
+    $auth = (new ReflectionClass(AuthController::class))->newInstanceWithoutConstructor();
+    attachDatabase($auth, $db);
+    for ($attempt = 1; $attempt < 5; $attempt++) {
+        assertTest(
+            !$auth->login('client@example.test', 'wrong-password', 'client'),
+            'Invalid credentials unexpectedly authenticated.'
+        );
+    }
+    assertTest(
+        !$auth->isLoginRateLimited('client@example.test'),
+        'An account was rate-limited before the configured failed-attempt threshold.'
+    );
+    assertTest(
+        !$auth->login('client@example.test', 'wrong-password', 'client')
+            && $auth->isLoginRateLimited('client@example.test'),
+        'The account/IP login limit did not activate at the configured threshold.'
+    );
+
+    $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
+    for ($attempt = 0; $attempt < 20; $attempt++) {
+        $auth->login('unknown-' . $attempt . '@example.test', 'wrong-password', 'client');
+    }
+    assertTest(
+        $auth->isLoginRateLimited('another-unknown@example.test'),
+        'The IP-wide login limit did not activate at its configured threshold.'
+    );
+
     $clientInsert = $db->prepare(
         'INSERT INTO clients (full_name, national_id, phone, user_id)
          VALUES (:full_name, :national_id, :phone, :user_id)'
