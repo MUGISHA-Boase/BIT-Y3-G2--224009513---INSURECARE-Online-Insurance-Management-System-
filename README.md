@@ -49,8 +49,3 @@ Administrator live search for clients, policies, claims, and client accounts use
 - The Payments page shows account/portfolio totals, policy-level balances, and installment amounts, due dates, and verification states. Administrator views group policy summaries by client; unverified submissions remain outstanding until approved.
 - Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry. On Windows, create a daily Task Scheduler job with program `C:\xampp\php\php.exe` and argument `C:\xampp\htdocs\insurance_system\scripts\policy_maintenance.php`. The script is CLI-only.
 
-## Testing and submission
-
-Run the focused schema, authentication throttling, claim-settlement, payment-balance, ownership, audit, and migration checks with `C:\xampp\php\php.exe tests\phase_remediation_integration.php`. The script creates and drops uniquely named disposable databases; it does not use or modify the configured `insurance_system` database. Set `INSURANCE_TEST_DB_HOST`, `INSURANCE_TEST_DB_PORT`, `INSURANCE_TEST_DB_USER`, and `INSURANCE_TEST_DB_PASSWORD` to use a separate test-server account.
-
-The four core assignment tables have been reviewed against their key dependencies; automated checks do not replace a recorded manual run. Follow `TEST_PLAN.md` using a disposable local database and record the date, versions, pass/fail result, and evidence for each case. The plan includes more than the lecturer's required 10 test cases. Complete the required GitHub, collaborator, demo, and LMS submission steps from the lecturer's instructions; those external submission and recording steps are not performed by the application.
