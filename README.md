@@ -257,95 +257,14 @@ Additional application functionality may use supporting records and tables, such
 
 The project includes security-related mechanisms such as:
 
-- Password hashing for account credentials.
-- PDO prepared statements for database operations.
-- Session management.
-- Authentication and access-control middleware.
-- CSRF protection.
-- Input validation and output escaping.
+- State-changing forms use CSRF tokens; server-side input validation and output escaping are used throughout.
+- Session cookies use HttpOnly and SameSite=Lax; Secure is enabled under HTTPS.
+- Failed sign-in limits are stored in the database, so opening a new session does not reset them. Five failures for the same account/IP pair or 20 failures from one IP within 15 minutes trigger a 15-minute lock.
+- Clients can change their passwords from their profile after verifying their current password. Forgot-password recovery is deferred until private email delivery is configured; reset tokens are not exposed in the browser.
+- Claim files and payment proof are stored outside the public web root. Do not move customer uploads into `public` or commit them.
+- Use HTTPS and fictional data for local academic demonstrations.
+- New and renewed coverage starts only after an administrator verifies the first installment. Renewal premiums and terms are snapshotted from the active catalogue when the renewal is requested. If the first renewal installment is verified before expiry, the renewed term starts the day after expiry; if verified on or after expiry, it starts on the verification date.
+- A client purchase creates a policy awaiting its first payment and opens the payment form immediately. Clients can remove their own unapproved purchase while it has no payment, claim, or renewal history. Submitted proof appears in the administrator payment queue; verifying the first installment activates coverage and sets its effective dates. Rejected proof leaves the policy inactive and can be resubmitted.
+- The Payments page shows account/portfolio totals, policy-level balances, and installment amounts, due dates, and verification states. Administrator views group policy summaries by client; unverified submissions remain outstanding until approved.
+- Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry.
 
-Uploaded files and sensitive records should be protected against unauthorised access. The `storage/` directory should not be directly accessible through the public web server.
-
-## 10. Testing
-
-Testing documentation is available in:
-
-```text
-TEST_PLAN.md
-```
-
-The project also includes an integration testing file:
-
-```text
-tests/phase_remediation_integration.php
-```
-
-Testing should cover:
-
-- User registration and authentication.
-- Role-based access.
-- Client management.
-- Policy management.
-- Claims submission and review.
-- Payment-related operations.
-- Database interactions.
-- Form validation.
-- Navigation and responsive interface behaviour.
-- Security controls.
-
-Test results should be recorded based on actual execution. The presence of a test file alone does not prove that all tests have passed.
-
-## 11. Project Demonstration
-
-A demonstration video is included in:
-
-```text
-demo/insurecare-project-demo.mp4
-```
-
-It provides a visual overview of the system and its main workflows.
-
-## 12. Limitations
-
-Potential limitations to consider include:
-
-- The system requires a configured PHP and MySQL/MariaDB environment.
-- Some operations may depend on administrator verification.
-- Online payment gateway integration should not be assumed unless it has been implemented and tested.
-- Production deployment requires additional server configuration, security checks, and backup procedures.
-
-## 13. Future Improvements
-
-Possible improvements include:
-
-- Integration with secure online payment gateways.
-- Email and SMS notifications.
-- More advanced reporting and analytics.
-- Improved automated testing.
-- Enhanced mobile responsiveness.
-- Deployment to a secure production hosting environment.
-
-## 14. Project Information
-
-| Item | Details |
-|---|---|
-| Project Name | INSURECARE |
-| Project Type | Online Insurance Management System |
-| Course | Web Programming |
-| Programme | BSc (Hons) Business Information Technology |
-| Academic Level | Year 3 |
-| Institution | University of Rwanda |
-| Academic Year | 2026–2027 |
-| Database | MySQL/MariaDB |
-
-## 15. Repository
-
-**GitHub Repository:** YOUR_REPOSITORY_URL
-
-## 16. Contributors
-
-Add the names and student registration numbers of the actual project contributors here.
-
-## 17. Licence
-
-This project was developed for academic purposes as part of the Web Programming course at the University of Rwanda.
