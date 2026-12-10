@@ -1,5 +1,19 @@
 <?php
 
+/**
+ * Integration coverage for schema readiness, login throttling, claim ownership
+ * and settlements, policy purchase and payment flows, financial reporting,
+ * audit events, and the phase-remediation migration.
+ *
+ * Run with: C:\xampp\php\php.exe tests\phase_remediation_integration.php
+ * Optional connection settings: INSURANCE_TEST_DB_HOST, INSURANCE_TEST_DB_PORT,
+ * INSURANCE_TEST_DB_USER, and INSURANCE_TEST_DB_PASSWORD.
+ *
+ * The test account must be allowed to create and drop databases. This script
+ * creates uniquely named temporary databases and drops them in a finally block;
+ * use a disposable test server/account, never production data.
+ */
+
 require_once __DIR__ . '/../src/Models/Claim.php';
 require_once __DIR__ . '/../src/Models/Payment.php';
 require_once __DIR__ . '/../src/Models/Policy.php';

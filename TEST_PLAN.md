@@ -41,4 +41,6 @@ Run these checks against a disposable local database imported from `database/sch
 | 35 | Core schema 3NF review | Trace the functional dependencies for users, clients, policies, and claims; inspect supporting tables for repeating groups and transitive dependencies. | Core entity attributes depend on their keys; client email is held once in `users`; snapshots are identified as historical contract facts; any support-table denormalization is explicitly documented. |
 | 36 | Automated remediation checks | Run `C:\xampp\php\php.exe tests\phase_remediation_integration.php` with a disposable MariaDB/MySQL test account. | Fresh schema, account/IP login throttling, migration, ownership, claim coverage, partial settlement, payment balance, renewal-aware report, and audit checks pass; generated test databases are removed. |
 
-Record completed test runs here or in the submission evidence: date/time, PHP/database/browser versions, test IDs, pass/fail, and screenshot/log filenames. Do not use real customer data or passwords. The application requires a configured local PHP/MySQL environment; this plan is not a claim that the database/browser cases have already been run.
+## Demo video
+
+[Watch the InsureCare project demo](demo/insurecare-project-demo.mp4).
