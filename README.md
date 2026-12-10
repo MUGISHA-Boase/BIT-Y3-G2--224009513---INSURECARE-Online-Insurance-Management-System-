@@ -268,3 +268,4 @@ The project includes security-related mechanisms such as:
 - The Payments page shows account/portfolio totals, policy-level balances, and installment amounts, due dates, and verification states. Administrator views group policy summaries by client; unverified submissions remain outstanding until approved.
 - Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry.
 
+hsbfcmnb cnmsbhjcbsfcb 
