@@ -16,7 +16,7 @@
                 <a class="home-primary-button" href="logout.php">Sign out</a>
             <?php else: ?>
                 <a class="home-link-button" href="index.php?page=login">Sign in</a>
-                <a class="home-primary-button" href="register.php">Create account</a>
+                <a class="home-primary-button home-register-button" href="register.php">Create account</a>
             <?php endif; ?>
         </div>
     </div>
