@@ -50,7 +50,11 @@ Administrator live search for clients, policies, claims, and client accounts use
 - Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry.
 
 
+<<<<<<< HEAD
                   Developer: MUGISHA Boase
                   Reg No:    224009513
                   Class:     BIT
                   Group:     2
+=======
+srhekldfhkjdhfkdhfkvj
+>>>>>>> 99d4ab3 (Update INSURECARE project)
