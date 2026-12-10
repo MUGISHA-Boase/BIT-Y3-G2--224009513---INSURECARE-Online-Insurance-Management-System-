@@ -1,60 +1,351 @@
-# InsureCare
+# INSURECARE – Online Insurance Management System
 
-InsureCare is an academic Online Insurance Management System built with PHP, MySQL, HTML, CSS, and vanilla JavaScript.
+**University of Rwanda | Bachelor of Science with Honours in Business Information Technology | Year 3**
 
-## Lecturer requirement mapping
+## 1. Project Overview
 
-The four core entities remain the required entities from the assignment:
+INSURECARE is a web-based insurance management system designed to simplify and improve the management of insurance services. It provides a central platform where clients can access insurance services while administrators manage clients, policies, claims, payments, and other operational activities.
 
-| Entity | Table and relationships | Main operations |
-| --- | --- | --- |
-| Users | `users.user_id` (PK) | Registration, login, logout, roles, hashed passwords |
-| Clients | `clients.client_id` (PK), `clients.user_id` (FK to users) | Create, view, update, delete, and asynchronous search |
-| Policies | `policies.policy_id` (PK), `policies.client_id` (FK to clients) | Create, view, update, delete, and client purchases that proceed directly to payment verification |
-| Claims | `claims.claim_id` (PK), `claims.policy_id` (FK to policies), `claims.approved_by` (FK to users) | Submit, view, update, delete, and administrator review |
+The system aims to improve service accessibility, record management, transparency, and efficiency by reducing reliance on manual processes.
 
-The schema uses InnoDB primary and foreign keys. Supporting tables `admin_profiles`, `login_rate_limits`, `notifications`, `audit_logs`, `claim_documents`, `claim_settlements`, `payment_plans`, `payments`, `policy_renewals`, and `policy_expiration_notices` keep staff contact details separate from insured clients, persist authentication throttles and mutation history, and support notifications, claim attachments and partial settlements, premium proof/receipt workflows, and policy lifecycle history. They supplement the required four entities.
+## 2. Project Objectives
 
-Administrator live search for clients, policies, claims, and client accounts uses the authenticated JSON endpoint in `public/index.php` and browser `fetch()` without reloading the page. The endpoint returns matching record IDs only and rejects non-administrator access. Database access uses PDO prepared statements. Passwords are stored using `password_hash()` and checked using `password_verify()`.
+The main objectives are to:
 
-## Database design notes
+- Provide an online platform for managing insurance services.
+- Simplify client registration and account management.
+- Support insurance policy creation and administration.
+- Allow clients to submit and track insurance claims.
+- Support payment-related processes and verification.
+- Help administrators monitor policies, claims, and payments.
+- Improve the organisation and security of insurance records.
 
-`users.email` is the unique sign-in and contact address; `clients` stores customer-specific identity and contact fields without duplicating that email. The four assignment entities are structured around their keys: `users.user_id`, `clients.client_id`/unique `clients.user_id`, `policies.policy_id`, and `claims.claim_id`. Each non-key field in these core tables describes its row's key; multivalued records such as claim settlements are stored in their own table. The `insurance_products` catalogue stores current defaults, while a policy's premium, coverage, product name, and duration are issue-time contract snapshots, so later catalogue edits do not alter historical terms. The supporting `payments` table retains a `policy_id` alongside its optional `plan_id` for direct manual-payment history; this is a deliberate convenience outside the four core entities and should be removed if the payment model is later normalized to require a plan for every payment.
+## 3. Main Features
 
-## Requirements
+| Module | Description |
+|---|---|
+| Authentication | User registration, login, logout, and session management. |
+| Dashboard | Displays relevant system information and activities. |
+| Client Management | Allows administrators to manage client records. |
+| Policy Management | Supports insurance policy creation and management. |
+| Claims Management | Allows claims to be submitted and reviewed. |
+| Payment Management | Supports payment records and payment-proof handling. |
+| Reports | Provides access to system reports. |
+| Notifications | Supports communication of relevant system updates. |
+| Audit | Provides facilities for monitoring recorded system activities. |
+| Product Management | Supports the management and presentation of insurance products. |
 
-- PHP 8.0 or later with PDO MySQL and Fileinfo enabled
-- MySQL or MariaDB with InnoDB support
-- Apache with PHP support (XAMPP is suitable)
+*The availability of individual operations depends on the implemented user permissions and workflow.*
 
-## Local setup
+## 4. Technologies Used
 
-1. Place the project in the web server's document tree and configure the document root to the project's `public` directory.
-2. Create the database by importing `database/schema.sql`, then run `database/seed.sql` to add the starter insurance products. The seed intentionally creates no default users or credentials.
-   For an existing database, back it up and apply required upgrade scripts once in order: run `migrations/migrate_20261203_recommendation_fixes.sql` if the product catalogue and policy/claim snapshot fields are missing; run `migrations/migrate_20261203_auth_management.sql` if `users.account_status`, `login_rate_limits`, and `admin_profiles` are missing; run `migrations/migrate_20261203_policy_lifecycle.sql` for payment-gated activation, renewal history, and expiration reminders; then run `migrations/migrate_20261203_phase_remediation.sql` to add audit logs and partial claim settlements and remove the duplicated `clients.email`. The auth migration transfers staff contact details to `admin_profiles` and removes legacy staff rows from `clients` only when they have no policy history; review any retained rows linked to policies manually. Do not run these scripts against a fresh database created from the current schema. Authenticated requests check for required schema objects and show a maintenance notice rather than a blank page when an upgrade is missing.
-3. Configure host, port, database name, username, and password in `config/database.php`.
-4. Open `setup_admin.php` through the web server and create the first administrator using your own name, email, password, and staff contact details. The setup endpoint returns 404 after an administrator exists, and concurrent setup requests are serialized. Administrator credentials and contact details are stored separately from customer profiles.
-5. Open the public application and register a client account. Successful registration takes the client directly into the portal.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Interface design and responsive styling |
+| JavaScript | Client-side interaction and validation |
+| Fetch API | Asynchronous communication |
+| PHP | Server-side application logic |
+| MySQL/MariaDB | Database management |
+| PDO | Database connectivity and prepared statements |
+| JSON | Data exchange |
+| Git and GitHub | Version control and project hosting |
 
-## Security and private files
+The project uses native web technologies without relying on frameworks such as Laravel, React, Vue, or Bootstrap.
 
-- State-changing forms use CSRF tokens; server-side input validation and output escaping are used throughout.
-- Session cookies use HttpOnly and SameSite=Lax; Secure is enabled under HTTPS.
-- Failed sign-in limits are stored in the database, so opening a new session does not reset them. Five failures for the same account/IP pair or 20 failures from one IP within 15 minutes trigger a 15-minute lock.
-- Clients can change their passwords from their profile after verifying their current password. Forgot-password recovery is deferred until private email delivery is configured; reset tokens are not exposed in the browser.
-- Claim files and payment proof are stored outside the public web root. Do not move customer uploads into `public` or commit them.
-- Use HTTPS and fictional data for local academic demonstrations.
-- New and renewed coverage starts only after an administrator verifies the first installment. Renewal premiums and terms are snapshotted from the active catalogue when the renewal is requested. If the first renewal installment is verified before expiry, the renewed term starts the day after expiry; if verified on or after expiry, it starts on the verification date.
-- A client purchase creates a policy awaiting its first payment and opens the payment form immediately. Clients can remove their own unapproved purchase while it has no payment, claim, or renewal history. Submitted proof appears in the administrator payment queue; verifying the first installment activates coverage and sets its effective dates. Rejected proof leaves the policy inactive and can be resubmitted.
-- The Payments page shows account/portfolio totals, policy-level balances, and installment amounts, due dates, and verification states. Administrator views group policy summaries by client; unverified submissions remain outstanding until approved.
-- Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry.
+## 5. System Requirements
 
+To run the application locally, you need:
 
-<<<<<<< HEAD
-                  Developer: MUGISHA Boase
-                  Reg No:    224009513
-                  Class:     BIT
-                  Group:     2
-=======
-srhekldfhkjdhfkdhfkvj
->>>>>>> 99d4ab3 (Update INSURECARE project)
+- Windows, Linux, or another compatible operating system.
+- XAMPP or an equivalent PHP and MySQL development environment.
+- PHP with the PDO MySQL extension enabled.
+- MySQL or MariaDB.
+- A modern web browser.
+- Git (optional, for cloning and version control).
+
+## 6. Installation and Setup
+
+### Step 1: Get the Project
+
+Clone the repository:
+
+```bash
+https://github.com/MUGISHA-Boase/BIT-Y3-G2--224009513---INSURECARE-Online-Insurance-Management-System-
+```
+
+Alternatively, download the repository as a ZIP file and extract it.
+
+### Step 2: Place the Project in the Web Server Directory
+
+For XAMPP, place the project folder inside:
+
+```text
+C:\xampp\htdocs\
+```
+
+The expected project location is:
+
+```text
+C:\xampp\htdocs\insurance_system\
+```
+
+### Step 3: Start XAMPP Services
+
+Open the XAMPP Control Panel and start:
+
+- Apache
+- MySQL
+
+Make sure both services are running.
+
+### Step 4: Create the Database
+
+1. Open phpMyAdmin:
+
+   `http://localhost/phpmyadmin`
+
+2. Create a database named:
+
+   `insurance_system`
+
+3. Import the database structure from:
+
+   `database/schema.sql`
+
+4. Import the initial records from:
+
+   `database/seed.sql`
+
+5. Apply any additional migration files in the appropriate order if they are required for your database version.
+
+**Important:** Check the database configuration before importing or running the application. Use the database name, username, password, and host that match your local MySQL configuration.
+
+### Step 5: Configure Database Connection
+
+Open:
+
+```text
+config/database.php
+```
+
+Check that the connection settings match your local environment.
+
+Do not commit real database passwords or other sensitive credentials to GitHub.
+
+### Step 6: Run the Application
+
+Open your browser and visit:
+
+```text
+http://localhost/insurance_system/public/index.php
+```
+
+The application should display its entry page.
+
+## 7. Project Structure
+
+The project follows an MVC-inspired architecture, separating application logic, database operations, views, configuration, and public resources.
+
+```text
+insurance_system/
+│
+├── README.md
+├── TEST_PLAN.md
+├── .gitignore
+│
+├── backups/
+│   └── *.sql
+│
+├── config/
+│   ├── csrf.php
+│   ├── database.php
+│   └── session.php
+│
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── demo/
+│   └── insurecare-project-demo.mp4
+│
+├── migrations/
+│   └── *.sql
+│
+├── public/
+│   ├── index.php
+│   ├── login/register/logout/setup PHP files
+│   └── assets/
+│       ├── css/
+│       └── js/
+│
+├── scripts/
+│   └── policy_maintenance.php
+│
+├── src/
+│   ├── Controllers/
+│   ├── Middleware/
+│   │   └── AuthMiddleware.php
+│   ├── Models/
+│   └── Views/
+│       ├── admin/
+│       ├── audit/
+│       ├── auth/
+│       ├── claims/
+│       ├── client/
+│       ├── clients/
+│       ├── errors/
+│       ├── layouts/
+│       ├── notifications/
+│       ├── payments/
+│       ├── policies/
+│       ├── products/
+│       └── reports/
+│
+├── storage/
+│   ├── backups/
+│   ├── claim-documents/
+│   ├── logs/
+│   ├── payment-proofs/
+│   └── uploads/
+│
+└── tests/
+    └── phase_remediation_integration.php
+```
+
+### Directory Responsibilities
+
+| Directory/File | Responsibility |
+|---|---|
+| `config/` | Application configuration, database connection, sessions, and CSRF protection. |
+| `database/` | Database schema and initial records. |
+| `migrations/` | SQL changes applied to the database over time. |
+| `public/` | Web entry point and publicly accessible assets. |
+| `public/assets/css/` | Stylesheets. |
+| `public/assets/js/` | JavaScript files. |
+| `src/Controllers/` | Handles application requests and coordinates operations. |
+| `src/Models/` | Handles data and database-related operations. |
+| `src/Views/` | Contains the user interface pages. |
+| `src/Middleware/` | Handles request checks such as authentication. |
+| `scripts/` | Contains maintenance and utility scripts. |
+| `storage/` | Stores uploaded files, payment proofs, claim documents, logs, and backups. |
+| `tests/` | Contains project testing files. |
+| `backups/` | Contains database backup files. |
+| `demo/` | Contains the project demonstration video. |
+| `TEST_PLAN.md` | Documents the project's testing plan. |
+
+## 8. Database
+
+The application uses MySQL/MariaDB to store and manage system information.
+
+The main database setup files are:
+
+- `database/schema.sql` – defines the database structure.
+- `database/seed.sql` – provides initial records.
+- `migrations/` – contains additional database changes.
+
+The main business entities include:
+
+- Users
+- Clients
+- Policies
+- Claims
+
+Additional application functionality may use supporting records and tables, such as payment-related records and notifications, as defined in the actual database schema.
+
+## 9. Security
+
+The project includes security-related mechanisms such as:
+
+- Password hashing for account credentials.
+- PDO prepared statements for database operations.
+- Session management.
+- Authentication and access-control middleware.
+- CSRF protection.
+- Input validation and output escaping.
+
+Uploaded files and sensitive records should be protected against unauthorised access. The `storage/` directory should not be directly accessible through the public web server.
+
+## 10. Testing
+
+Testing documentation is available in:
+
+```text
+TEST_PLAN.md
+```
+
+The project also includes an integration testing file:
+
+```text
+tests/phase_remediation_integration.php
+```
+
+Testing should cover:
+
+- User registration and authentication.
+- Role-based access.
+- Client management.
+- Policy management.
+- Claims submission and review.
+- Payment-related operations.
+- Database interactions.
+- Form validation.
+- Navigation and responsive interface behaviour.
+- Security controls.
+
+Test results should be recorded based on actual execution. The presence of a test file alone does not prove that all tests have passed.
+
+## 11. Project Demonstration
+
+A demonstration video is included in:
+
+```text
+demo/insurecare-project-demo.mp4
+```
+
+It provides a visual overview of the system and its main workflows.
+
+## 12. Limitations
+
+Potential limitations to consider include:
+
+- The system requires a configured PHP and MySQL/MariaDB environment.
+- Some operations may depend on administrator verification.
+- Online payment gateway integration should not be assumed unless it has been implemented and tested.
+- Production deployment requires additional server configuration, security checks, and backup procedures.
+
+## 13. Future Improvements
+
+Possible improvements include:
+
+- Integration with secure online payment gateways.
+- Email and SMS notifications.
+- More advanced reporting and analytics.
+- Improved automated testing.
+- Enhanced mobile responsiveness.
+- Deployment to a secure production hosting environment.
+
+## 14. Project Information
+
+| Item | Details |
+|---|---|
+| Project Name | INSURECARE |
+| Project Type | Online Insurance Management System |
+| Course | Web Programming |
+| Programme | BSc (Hons) Business Information Technology |
+| Academic Level | Year 3 |
+| Institution | University of Rwanda |
+| Academic Year | 2026–2027 |
+| Database | MySQL/MariaDB |
+
+## 15. Repository
+
+**GitHub Repository:** YOUR_REPOSITORY_URL
+
+## 16. Contributors
+
+Add the names and student registration numbers of the actual project contributors here.
+
+## 17. Licence
+
+This project was developed for academic purposes as part of the Web Programming course at the University of Rwanda.
