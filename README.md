@@ -48,3 +48,9 @@ Administrator live search for clients, policies, claims, and client accounts use
 - A client purchase creates a policy awaiting its first payment and opens the payment form immediately. Clients can remove their own unapproved purchase while it has no payment, claim, or renewal history. Submitted proof appears in the administrator payment queue; verifying the first installment activates coverage and sets its effective dates. Rejected proof leaves the policy inactive and can be resubmitted.
 - The Payments page shows account/portfolio totals, policy-level balances, and installment amounts, due dates, and verification states. Administrator views group policy summaries by client; unverified submissions remain outstanding until approved.
 - Run `scripts/policy_maintenance.php` daily to apply paid renewals when their effective date arrives, mark policies expired, and send deduplicated reminders 30 and 7 days before expiry.
+
+
+                  Developer: MUGISHA Boase
+                  Reg No:    224009513
+                  Class:     BIT
+                  Group:     2
